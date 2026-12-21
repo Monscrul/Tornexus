@@ -1,0 +1,9 @@
+.next/
+node_modules/
+.env*
+!.env.example
+*.tsbuildinfo
+test-results/
+.playwright/
+.taste-skill/
+.DS_Store
