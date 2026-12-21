@@ -363,8 +363,7 @@ header .btn {
 }
 h1,
 h2,
-h3,
-.values {
+h3 {
   font-family: var(--head);
   font-weight: 600;
   line-height: 1.04;
@@ -494,7 +493,7 @@ summary::-webkit-details-marker {
 #services {
   --service-inset: clamp(16px, 2.2vw, 36px);
   --service-gap: clamp(12px, 1.7vw, 28px);
-  --service-columns: 24px minmax(0, 1.2fr) minmax(0, 1.55fr) 124px;
+  --service-columns: 44px minmax(0, 1.2fr) minmax(0, 1.55fr) 124px;
 }
 .service-list {
   border-block: 1px solid var(--border);
@@ -696,74 +695,21 @@ summary::-webkit-details-marker {
 .simulation [aria-live] {
   min-height: 165px;
 }
-.timeline {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  position: relative;
-  margin-top: 90px;
-}
-.timeline:before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: #696d72;
-  transform-origin: left;
-}
-.shown .timeline:before {
-  animation: grow 1.5s both;
-}
-.timeline li {
-  padding: 38px 22px 0 0;
-  position: relative;
-}
-.timeline li:before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  width: 9px;
-  height: 9px;
-  background: var(--accent);
-}
-.timeline h3 {
-  margin: 15px 0;
-  text-transform: uppercase;
-  font-size: clamp(19px, 1.72vw, 32px);
-}
-.timeline p {
-  font-size: 15px;
-}
-.values {
-  font-size: clamp(32px, 3vw, 52px);
-  display: grid;
-  gap: 8px;
-  border-left: 1px solid var(--accent);
-  padding-left: 30px;
-}
-p + p,
-.team h3 {
+p + p {
   margin-top: 20px;
 }
 .team-title {
-  margin: 95px 0 32px;
+  margin: 76px 0 32px;
 }
 .team {
   gap: 24px;
 }
-.portrait,
 .team article > img {
   width: 100%;
   aspect-ratio: 1.65;
   object-fit: cover;
-  display: grid;
-  place-items: center;
   border: 1px solid var(--border);
   margin-bottom: 24px;
-}
-.portrait img {
-  width: 27%;
-  opacity: 0.24;
 }
 .row {
   border-top: 1px solid #34363a;
@@ -1017,26 +963,6 @@ footer {
   nav .btn {
     margin-top: 32px;
   }
-  .timeline {
-    grid-template-columns: 1fr;
-    margin-top: 50px;
-  }
-  .timeline:before {
-    width: 1px;
-    height: 100%;
-    left: 4px;
-  }
-  .timeline li {
-    padding: 0 0 36px 36px;
-  }
-  .timeline li:before {
-    left: 0;
-    top: 6px;
-  }
-  .timeline h3 {
-    font-size: 24px;
-    margin: 6px 0;
-  }
   .split {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -1073,9 +999,6 @@ footer {
   }
   .tag {
     font-size: 8px;
-  }
-  .team h3 {
-    font-size: 20px;
   }
 }
 @media (max-width: 700px) {
@@ -1165,13 +1088,13 @@ footer {
     text-wrap: initial;
   }
   #services {
-    --service-columns: 20px minmax(0, 1fr);
+    --service-columns: 32px minmax(0, 1fr);
   }
   .service-list summary {
     row-gap: 6px;
     padding-block: 15px;
   }
-  .service-list summary .service-icon {
+  .service-list .service-icon {
     width: 20px;
     height: 20px;
   }
@@ -1198,7 +1121,7 @@ footer {
     grid-column: 2;
   }
   .team {
-    gap: 38px;
+    gap: 16px;
   }
   .team-title {
     margin-top: 60px;

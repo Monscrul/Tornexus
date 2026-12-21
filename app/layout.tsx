@@ -13,7 +13,7 @@ export const metadata = {
   title,
   description,
   openGraph: { title, description, type: "website" },
-  icons: { icon: "/tornexus-favicon.svg" },
+  icons: { icon: "/tornexus-favicon.svg?v=2" },
   other: { "page-type": "service", "site-kind": "tech" },
 };
 export default async function Layout({

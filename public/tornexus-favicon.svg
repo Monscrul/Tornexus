@@ -1,14 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#050505"/>
-  <g transform="translate(4 16) scale(.075) translate(-400 -300)"><g fill="white">
-    <path id="upper-frame" d="M418 494 617 313 948 348 886 395 644 369Z"/>
-    <path id="upper-stripe-1" d="M913 400 978 350 1013 354 948 404Z"/>
-    <path id="upper-stripe-2" d="M974 407 1040 357 1074 361 1009 411Z"/>
-    <path id="upper-stripe-3" d="M1035 414 1101 364 1135 367 1070 418Z"/>
-    <path id="lower-stripe-1" d="M417 687 486 631 521 634 452 689Z"/>
-    <path id="lower-stripe-2" d="M479 691 548 636 582 638 514 693Z"/>
-    <path id="lower-stripe-3" d="M541 694 610 640 644 643 576 697Z"/>
-    <path id="lower-frame" d="M608 698 672 648 888 662 1113 538 911 719Z"/>
-    <path id="pupil" d="M491 529C565 463 665 418 760 411V454H775V411C870 418 969 463 1042 528H971C934 498 894 481 858 472C865 486 871 502 871 520C871 573 830 619 777 625L787 584V514H854L834 483H705L686 514H753V584L763 625C710 621 665 574 665 520C665 502 671 485 679 472C638 481 599 500 561 529Z"/>
-  </g></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+  <title>Tornexus</title>
+  <rect width="360" height="360" rx="44" fill="#000"/>
+  <circle cx="180" cy="180" r="169" fill="#fff"/>
+  <path fill="#000" d="M168 8h24v61h-24zM74 110h212l33 52H209v108l-19 80h-20l-17-80V162H42z"/>
 </svg>

@@ -8,7 +8,6 @@ import {
   Route,
   FlaskConical,
   Users,
-  Plus,
   ChevronDown,
 } from "lucide-react";
 import {
@@ -18,7 +17,6 @@ import {
   founders,
   socials,
   email,
-  audiences,
   plannedResearch,
   undecidedInterest,
 } from "../lib/content";
@@ -27,6 +25,10 @@ import Scope from "../components/Scope";
 import Network from "../components/Network";
 import Inquiry from "../components/Inquiry";
 import Reveal from "../components/Reveal";
+import { EmblemField, StageDiagram } from "../components/SectionArt";
+import AudienceMap from "../components/AudienceMap";
+import SectionMotion from "../components/SectionMotion";
+import "./sections.css";
 const serviceIcons = [MessagesSquare, ScanLine, ShieldCheck, Users, Route];
 export default function Page() {
   return (
@@ -36,6 +38,7 @@ export default function Page() {
       </a>
       <Header />
       <main id="main">
+        <SectionMotion />
         <section id="home" className="hero grid-bg">
           <Scope />
           <div className="wrap relative flex flex-col justify-center grow pointer-events-none">
@@ -70,6 +73,19 @@ export default function Page() {
         >
           <div className="services-heading">
             <h2 id="services-title">Cybersecurity services</h2>
+            <div
+              className="service-pulse"
+              data-section-art=""
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 260 64" preserveAspectRatio="none" fill="none">
+                <path
+                  id="signal"
+                  d="M0 32H43L49 29 54 35 61 19 69 44 75 32H107L116 26 121 36 130 4 139 58 146 22 154 32H180L187 25 194 40 201 32H260"
+                />
+                <use href="#signal" />
+              </svg>
+            </div>
             <a className="btn" href="#contact" data-service={undecidedInterest}>
               Help me choose a service <ArrowUpRight aria-hidden="true" />
             </a>
@@ -82,12 +98,13 @@ export default function Page() {
               return (
                 <details key={name}>
                   <summary aria-labelledby={`${titleId} ${actionId}`}>
-                    <Icon
-                      className="service-icon"
-                      size={24}
-                      strokeWidth={1.4}
-                      aria-hidden="true"
-                    />
+                    <span className="service-target" aria-hidden="true">
+                      <Icon
+                        className="service-icon"
+                        size={24}
+                        strokeWidth={1.4}
+                      />
+                    </span>
                     <span className="service-title" id={titleId}>
                       {name}
                     </span>
@@ -140,8 +157,9 @@ export default function Page() {
           </Reveal>
           <ol className="timeline">
             {steps.map(([title, copy], i) => (
-              <li key={title}>
-                <span className="mono">0{i + 1}</span>
+              <li key={title} data-section-art="">
+                <StageDiagram stage={title} />
+                <div className="step-index mono">0{i + 1}</div>
                 <h3>{title}</h3>
                 <p>{copy}</p>
               </li>
@@ -153,14 +171,8 @@ export default function Page() {
             <Reveal label="04 / About Tornexus">
               Security through foresight.
             </Reveal>
-            <div className="split">
-              <div className="values">
-                {["Precision", "Integrity", "Vigilance", "Innovation"].map(
-                  (v) => (
-                    <span key={v}>{v}</span>
-                  ),
-                )}
-              </div>
+            <div className="split about-profile">
+              <EmblemField />
               <div>
                 <p>
                   Tornexus is an emerging cybersecurity and technology company
@@ -175,10 +187,20 @@ export default function Page() {
                 </p>
               </div>
             </div>
+            <ul className="values" aria-label="Our values">
+              {["Precision", "Integrity", "Vigilance", "Innovation"].map(
+                (value) => (
+                  <li key={value}>{value}</li>
+                ),
+              )}
+            </ul>
             <h3 className="team-title">Founding team</h3>
             <div className="team">
               {founders.map((person, i) => (
-                <article key={i}>
+                <article
+                  key={i}
+                  className={person.photo ? undefined : "pending-profile"}
+                >
                   {person.photo ? (
                     <img alt={person.name} src={person.photo} />
                   ) : (
@@ -186,35 +208,21 @@ export default function Page() {
                       <img alt="" src="/tornexus-icon-white.svg" />
                     </div>
                   )}
-                  <div className="mono">
-                    {person.role} / 0{i + 1}
+                  <div>
+                    <div className="mono">
+                      {person.role} / 0{i + 1}
+                    </div>
+                    <h4>{person.name || "Profile forthcoming"}</h4>
+                    {person.bio && <p>{person.bio}</p>}
                   </div>
-                  <h3>{person.name || "Profile forthcoming"}</h3>
-                  <p>{person.bio}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
-        <section className="block-section wrap">
+        <section className="block-section wrap" id="who-we-help">
           <Reveal label="05 / Who we help">Guidance for growing teams.</Reveal>
-          <div className="split">
-            <p>
-              We work with businesses that need practical cybersecurity
-              guidance, especially those without a dedicated security team.
-            </p>
-            <div>
-              {audiences.map(([title, copy]) => (
-                <details className="row" key={title}>
-                  <summary>
-                    {title}
-                    <Plus className="plus" size={18} />
-                  </summary>
-                  <p>{copy}</p>
-                </details>
-              ))}
-            </div>
-          </div>
+          <AudienceMap />
         </section>
         <section id="contact" className="panel grid-bg">
           <div className="wrap split block-section">
