@@ -4,7 +4,7 @@ import Eye from "./Eye";
 const tau = Math.PI * 2;
 function draw(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext("2d")!;
-  const size = (canvas.width = canvas.height = innerWidth < 700 ? 960 : 2000);
+  const size = (canvas.width = canvas.height = innerWidth <= 960 ? 960 : 2000);
   ctx.translate(size / 2, size / 2);
   ctx.scale(size / 1000, size / 1000);
   let seed = 29;
@@ -58,7 +58,7 @@ export default function Scope() {
       ctx = canvas.getContext("2d")!;
     const hero = canvas.parentElement!,
       reduce = matchMedia(
-        "(prefers-reduced-motion: reduce), (max-width: 760px)",
+        "(prefers-reduced-motion: reduce), (max-width: 960px)",
       );
     const accent = getComputedStyle(hero).getPropertyValue("--accent").trim();
     let id = 0,
@@ -66,7 +66,7 @@ export default function Scope() {
       visible = true,
       x = 0,
       y = 0;
-    const nodes = Array.from({ length: innerWidth < 700 ? 52 : 125 }, () => [
+    const nodes = Array.from({ length: innerWidth <= 960 ? 52 : 125 }, () => [
       Math.random(),
       Math.random(),
       Math.random(),

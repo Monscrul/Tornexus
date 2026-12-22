@@ -17,26 +17,25 @@ header[data-scrolled] {
     transform-origin: right;
     transition: transform 0.35s cubic-bezier(0.2, 0.75, 0.25, 1);
   }
-  nav a:is([aria-current], :hover, :focus-visible)::after {
+  nav a[aria-current]::after {
     transform-origin: left;
-    transform: scaleX(1);
   }
   nav a::before {
     content: "";
     position: absolute;
     left: -10px;
-    width: 4px;
-    height: 4px;
+    width: 5px;
+    height: 5px;
     background: var(--accent);
     opacity: 0;
-    transform: translateX(-5px);
+    transform: translateX(-5px) rotate(45deg) scale(0.5);
     transition:
-      transform 0.22s,
+      transform 0.22s cubic-bezier(0.2, 0.75, 0.25, 1),
       opacity 0.22s;
   }
   nav a:is(:hover, :focus-visible)::before {
     opacity: 1;
-    transform: none;
+    transform: rotate(45deg);
   }
 }
 .hero.offscreen :is(.mesh, .ticks, .core),

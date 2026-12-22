@@ -126,3 +126,25 @@ test("Service guidance and motion controls are available on a phone", async ({
     "Help me choose",
   );
 });
+
+test("Tall phone and tablet heroes keep the eye close to the calls to action", async ({
+  page,
+}) => {
+  for (const width of [390, 768]) {
+    await page.setViewportSize({ width, height: 1400 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+
+    const hero = page.locator("#home");
+    const actions = (await hero.locator(".actions").boundingBox())!;
+    const scope = (await hero.locator(".scope").boundingBox())!;
+    const instrument = (await hero.locator(".instrument").boundingBox())!;
+    const section = (await hero.boundingBox())!;
+
+    expect(scope.y).toBeGreaterThan(actions.y + actions.height);
+    expect(scope.y - (actions.y + actions.height)).toBeLessThan(40);
+    expect(Math.abs(scope.x + scope.width / 2 - width / 2)).toBeLessThan(2);
+    expect(instrument.y).toBeGreaterThanOrEqual(scope.y + scope.height);
+    expect(section.height).toBeLessThan(1100);
+  }
+});
