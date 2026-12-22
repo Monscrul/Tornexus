@@ -118,6 +118,8 @@ header[data-scrolled] {
 }
 #awareness,
 #about,
+#approach,
+#who-we-help,
 #contact {
   position: relative;
   isolation: isolate;
@@ -135,21 +137,34 @@ header[data-scrolled] {
   pointer-events: none;
   z-index: -1;
 }
-.awareness-grid {
+.cursor-grid-backdrop {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
 }
-.awareness-grid::before {
+.cursor-grid-backdrop::before {
   content: "";
   position: absolute;
   inset: 0;
   background: url("/awareness-grid.svg") center;
   mask-image: linear-gradient(transparent, #000 17%, #000 83%, transparent);
 }
-.awareness-grid:has([data-rendering])::before {
+.cursor-grid-backdrop:has([data-rendering])::before {
   opacity: 0;
+}
+.audience-grid {
+  opacity: 0.76;
+}
+.about-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 38%, #4b297747, transparent 57%),
+    radial-gradient(ellipse at 78% 64%, #35215038, transparent 58%);
+  mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
 }
 .map button {
   transition:
@@ -486,11 +501,80 @@ footer.grid-bg {
   opacity: 0.4;
   mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
 }
+.approach-terminal {
+  inset: 0;
+  opacity: 0.29;
+  mask-image: linear-gradient(transparent, #000 18%, #000 76%, transparent);
+}
 #services .planned-research {
   background-color: #0c0d10bd;
 }
 @media (max-width: 960px) {
   .services-terminal {
     opacity: 0.28;
+  }
+  .approach-terminal {
+    opacity: 0.19;
+  }
+}
+
+.hero-threat {
+  position: relative;
+  display: inline-block;
+}
+.hero-glitch {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 280ms ease-out;
+  mask-image: radial-gradient(
+    ellipse 0.92em 0.8em at var(--glitch-x, 50%) var(--glitch-y, 50%),
+    #000 28%,
+    transparent
+  );
+}
+.hero-threat[data-glitch] .hero-glitch {
+  opacity: 0.86;
+  transition-duration: 45ms;
+}
+.hero-glitch > span {
+  position: absolute;
+  inset: 0;
+  -webkit-text-stroke-color: currentColor;
+  color: #c2a5ff;
+  clip-path: inset(21% 0 47%);
+  transform: translateX(0.055em);
+}
+.hero-glitch > span + span {
+  color: #75ddef;
+  clip-path: inset(51% 0 21%);
+  transform: translateX(-0.045em);
+}
+.hero-threat[data-glitch] .hero-glitch > span {
+  animation: threat-scan 230ms steps(1, end) infinite;
+}
+.hero-threat[data-glitch] .hero-glitch > span + span {
+  animation-delay: -80ms;
+  animation-direction: reverse;
+}
+@keyframes threat-scan {
+  22% {
+    clip-path: inset(44% 0 31%);
+    transform: translateX(-0.032em);
+  }
+  49% {
+    clip-path: inset(66% 0 15%);
+    transform: translateX(0.065em);
+  }
+  75% {
+    clip-path: inset(14% 0 60%);
+    transform: translateX(0.022em);
+  }
+}
+@media (forced-colors: active) {
+  .hero-glitch {
+    display: none;
   }
 }

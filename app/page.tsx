@@ -17,8 +17,10 @@ import {
 } from "../lib/content";
 import { Brand, Header, InstrumentBar } from "../components/Header";
 import Scope from "../components/Scope";
+import HeroGlitchText from "../components/HeroGlitchText";
 import Network from "../components/Network";
-import AwarenessGrid from "../components/AwarenessGrid";
+import CursorGridBackdrop from "../components/CursorGridBackdrop";
+import VeilBackdrop from "../components/VeilBackdrop";
 import Inquiry from "../components/Inquiry";
 import Reveal from "../components/Reveal";
 import { EmblemField, StageDiagram } from "../components/SectionArt";
@@ -46,7 +48,7 @@ export default function Page() {
               <h1>
                 SEE BEYOND
                 <br />
-                <span>THE THREAT</span>
+                <HeroGlitchText text="THE THREAT" />
                 <b>.</b>
               </h1>
               <p>
@@ -157,7 +159,7 @@ export default function Page() {
           </div>
         </section>
         <section className="panel" id="awareness">
-          <AwarenessGrid />
+          <CursorGridBackdrop variant="awareness" />
           <div className="wrap block-section">
             <Reveal label="02 / Threat awareness protocol">
               Explore a simulated network.
@@ -165,22 +167,26 @@ export default function Page() {
             <Network />
           </div>
         </section>
-        <section className="wrap block-section" id="approach">
-          <Reveal label="03 / Our approach">
-            Understand. Protect. Evolve.
-          </Reveal>
-          <ol className="timeline">
-            {steps.map(([title, copy], i) => (
-              <li key={title}>
-                <StageDiagram stage={title} />
-                <div className="step-index mono">0{i + 1}</div>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </li>
-            ))}
-          </ol>
+        <section id="approach">
+          <TerminalBackdrop variant="approach" />
+          <div className="wrap block-section">
+            <Reveal label="03 / Our approach">
+              Understand. Protect. Evolve.
+            </Reveal>
+            <ol className="timeline">
+              {steps.map(([title, copy], i) => (
+                <li key={title}>
+                  <StageDiagram stage={title} />
+                  <div className="step-index mono">0{i + 1}</div>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
         <section id="about" className="panel">
+          <VeilBackdrop />
           <div className="wrap block-section">
             <Reveal label="04 / About Tornexus">
               Security through foresight.
@@ -234,9 +240,14 @@ export default function Page() {
             </div>
           </div>
         </section>
-        <section className="block-section wrap" id="who-we-help">
-          <Reveal label="05 / Who we help">Guidance for growing teams.</Reveal>
-          <AudienceMap />
+        <section id="who-we-help">
+          <CursorGridBackdrop variant="audience" />
+          <div className="wrap block-section">
+            <Reveal label="05 / Who we help">
+              Guidance for growing teams.
+            </Reveal>
+            <AudienceMap />
+          </div>
         </section>
         <section id="contact" className="panel grid-bg">
           <div className="wrap split block-section">

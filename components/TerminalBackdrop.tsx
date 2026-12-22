@@ -1,7 +1,7 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { useMotionEnabled } from "./react-bits/useMotionEnabled";
+import { lazy, Suspense } from "react";
+import { useBackdropMotion } from "./react-bits/useBackdropMotion";
 
 const FaultyTerminal = lazy(() =>
   import("./react-bits/FaultyTerminal").catch(() => ({
@@ -9,24 +9,20 @@ const FaultyTerminal = lazy(() =>
   })),
 );
 
+const gridDensity = {
+  footer: [2.6, 1.25],
+  services: [7.6, 5.8],
+  approach: [7.2, 3.8],
+} satisfies Record<string, [number, number]>;
+
 export default function TerminalBackdrop({
   variant,
 }: {
-  variant: "footer" | "services";
+  variant: keyof typeof gridDensity;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const enabled = useMotionEnabled();
-  const [nearby, setNearby] = useState(false);
-
-  useEffect(() => {
-    if (!enabled) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setNearby(entry.isIntersecting),
-      { rootMargin: "240px" },
-    );
-    observer.observe(ref.current!);
-    return () => observer.disconnect();
-  }, [enabled]);
+  const { ref, active } = useBackdropMotion(
+    variant === "approach" ? "100px" : "240px",
+  );
 
   return (
     <div
@@ -34,13 +30,13 @@ export default function TerminalBackdrop({
       className={`terminal-backdrop ${variant}-terminal`}
       aria-hidden="true"
     >
-      {enabled && nearby && (
+      {active && (
         <Suspense fallback={null}>
           <FaultyTerminal
             tint="#a855f7"
             glyphs="characters"
             scale={1.15}
-            gridMul={variant === "services" ? [7.6, 5.8] : [2.6, 1.25]}
+            gridMul={gridDensity[variant]}
             brightness={0.85}
             timeScale={0.34}
             flickerAmount={0.7}
@@ -48,7 +44,7 @@ export default function TerminalBackdrop({
             mouseStrength={0.16}
             clickEffect="none"
             pageLoadAnimation={false}
-            dpr={variant === "services" ? 0.75 : 1}
+            dpr={variant === "footer" ? 1 : 0.75}
           />
         </Suspense>
       )}
