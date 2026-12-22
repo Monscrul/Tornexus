@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Cloud, Monitor, Blocks, Users, Database, Globe } from "lucide-react";
 const nodes = [
   [
@@ -60,6 +60,7 @@ const edges = [
 ];
 export default function Network() {
   const [selected, set] = useState(0);
+  const edgeMaskId = useId();
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const el = ref.current!,
@@ -122,18 +123,28 @@ export default function Network() {
       <div className="map">
         <canvas ref={ref} width="500" height="500" aria-hidden />
         <svg width="100%" height="100%" aria-hidden>
-          {edges.map(([a, b]) => (
-            <line
-              key={a + ":" + b}
-              x1={nodes[a][2] + "%"}
-              x2={nodes[b][2] + "%"}
-              y1={nodes[a][3] + "%"}
-              y2={nodes[b][3] + "%"}
-              stroke={
-                selected === a || selected === b ? "var(--accent)" : "#555"
-              }
-            />
-          ))}
+          <mask id={edgeMaskId} maskUnits="userSpaceOnUse">
+            <rect width="100%" height="100%" fill="white" />
+            {nodes.map(([name, , x, y]) => (
+              <svg key={name} x={x + "%"} y={y + "%"} overflow="visible">
+                <rect x="-31" y="-31" width="62" height="62" fill="black" />
+              </svg>
+            ))}
+          </mask>
+          <g mask={`url(#${edgeMaskId})`}>
+            {edges.map(([a, b]) => (
+              <line
+                key={a + ":" + b}
+                x1={nodes[a][2] + "%"}
+                x2={nodes[b][2] + "%"}
+                y1={nodes[a][3] + "%"}
+                y2={nodes[b][3] + "%"}
+                stroke={
+                  selected === a || selected === b ? "var(--accent)" : "#555"
+                }
+              />
+            ))}
+          </g>
         </svg>
         {nodes.map(([name, Icon, x, y], i) => (
           <button

@@ -157,7 +157,7 @@ export default function Page() {
           </Reveal>
           <ol className="timeline">
             {steps.map(([title, copy], i) => (
-              <li key={title} data-section-art="">
+              <li key={title}>
                 <StageDiagram stage={title} />
                 <div className="step-index mono">0{i + 1}</div>
                 <h3>{title}</h3>

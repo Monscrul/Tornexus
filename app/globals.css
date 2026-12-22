@@ -659,8 +659,13 @@ summary::-webkit-details-marker {
   max-height: 100%;
   max-width: 100%;
 }
-.map svg {
+.map > svg,
+.map button > svg {
   position: absolute;
+}
+.map > svg {
+  inset: 0;
+  pointer-events: none;
 }
 .map button {
   position: absolute;

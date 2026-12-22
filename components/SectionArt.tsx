@@ -49,6 +49,7 @@ export function StageDiagram({ stage }: { stage: string }) {
   return (
     <svg
       className="stage-diagram"
+      data-section-art=""
       viewBox="-80 -68 160 136"
       fill="none"
       aria-hidden="true"
@@ -56,8 +57,8 @@ export function StageDiagram({ stage }: { stage: string }) {
       <path stroke="#555961" d="M-74 -55h6m-3 -3v6M68 55h6m-3 -3v6" />
       <g stroke="currentColor" strokeWidth=".85">
         {lines}
+        {stage === "Discover" && <circle r="48" />}
       </g>
-      {stage === "Discover" && <circle r="48" stroke="currentColor" />}
       <path
         className="stage-scan"
         d="M-68 0H68"

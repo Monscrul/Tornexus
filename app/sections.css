@@ -145,23 +145,28 @@
   color: #c5c5cf;
   transition: color 0.3s;
 }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :root:not(.paused) .stage-diagram:not(.in-frame) {
+    visibility: hidden;
+  }
+}
 .timeline li:hover .stage-diagram {
   color: var(--accent);
 }
 .stage-scan {
   opacity: 0;
 }
-.in-frame .stage-scan {
+.stage-diagram.in-frame .stage-scan {
   animation: stage-sweep 1.1s ease-in-out var(--delay) both;
 }
-.in-frame .stage-diagram > g {
+.stage-diagram.in-frame > g {
   animation: draw-stage 1.05s cubic-bezier(0.2, 0.7, 0.25, 1) var(--delay)
     backwards;
 }
 @keyframes draw-stage {
   from {
     stroke-dasharray: 4 326;
-    opacity: 0.45;
+    opacity: 0;
   }
   to {
     stroke-dasharray: 330 0;
@@ -220,7 +225,7 @@
   margin-right: 12px;
   transform-origin: left;
 }
-.in-frame .step-index::after {
+.stage-diagram.in-frame + .step-index::after {
   animation: grow 0.32s var(--delay) both;
 }
 .timeline h3 {
