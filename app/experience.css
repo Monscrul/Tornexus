@@ -1,0 +1,496 @@
+/* Navigation and the transition out of the eye. */
+header {
+  transition:
+    background-color 0.35s,
+    border-color 0.35s;
+}
+header[data-scrolled] {
+  background-color: #07070a;
+  border-color: #9899b039;
+}
+@media (min-width: 961px) {
+  header[data-scrolled] {
+    background-color: #07070ae8;
+    backdrop-filter: blur(16px);
+  }
+  nav a::after {
+    transform-origin: right;
+    transition: transform 0.35s cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+  nav a:is([aria-current], :hover, :focus-visible)::after {
+    transform-origin: left;
+    transform: scaleX(1);
+  }
+  nav a::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    width: 4px;
+    height: 4px;
+    background: var(--accent);
+    opacity: 0;
+    transform: translateX(-5px);
+    transition:
+      transform 0.22s,
+      opacity 0.22s;
+  }
+  nav a:is(:hover, :focus-visible)::before {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero.offscreen :is(.mesh, .ticks, .core),
+.hero.offscreen::before {
+  animation-play-state: paused;
+}
+.hero {
+  border-bottom: 0;
+  background-image:
+    linear-gradient(transparent 72%, #050505),
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    74px 74px,
+    74px 74px;
+}
+.instrument::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transform: scaleX(0.14);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    :root:not(.paused) header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      transform-origin: left;
+      background: var(--accent);
+      height: 1px;
+      animation: grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@supports (animation-timeline: view()) {
+  .hero {
+    view-timeline: --hero;
+  }
+  .instrument::before {
+    animation: transmit linear both;
+    animation-timeline: --hero;
+    animation-range: exit 0% exit 95%;
+  }
+  @keyframes transmit {
+    from {
+      transform: translateX(0) scaleX(0.14);
+    }
+    to {
+      transform: translateX(86%) scaleX(0.14);
+    }
+  }
+  @media (min-width: 961px) {
+    .scope {
+      animation: scope-exit linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes scope-exit {
+      to {
+        translate: 0 10%;
+        scale: 1.065;
+        opacity: 0.36;
+      }
+    }
+  }
+}
+
+/* The selection drives the readout while the network keeps rotating. */
+.panel {
+  border-color: transparent;
+  background-color: #090a0d;
+}
+#awareness,
+#about,
+#contact {
+  position: relative;
+  isolation: isolate;
+}
+:is(#awareness, #about, #contact)::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+  background: linear-gradient(
+    #050505,
+    transparent 12%,
+    transparent 88%,
+    #050505
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+.awareness-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.awareness-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/awareness-grid.svg") center;
+  mask-image: linear-gradient(transparent, #000 17%, #000 83%, transparent);
+}
+.awareness-grid:has([data-rendering])::before {
+  opacity: 0;
+}
+.map button {
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background-color 0.2s;
+}
+.map button[aria-pressed="true"] {
+  background-color: #211c2b;
+}
+.simulation [aria-live] {
+  border-left: 1px solid #595164;
+  padding: 6px 0 0 24px;
+  margin-top: 38px;
+  min-height: 142px;
+}
+.simulation h3 {
+  margin-top: 0;
+  animation: readout 0.55s ease-out;
+}
+@keyframes readout {
+  from {
+    color: var(--accent);
+    letter-spacing: 0.005em;
+  }
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  #services {
+    --service-columns: 80px minmax(0, 1fr) 124px;
+  }
+  .service-list summary {
+    row-gap: 6px;
+  }
+  .service-title,
+  .service-summary,
+  .service-detail p,
+  .service-detail a {
+    grid-column: 2;
+  }
+  .service-target {
+    grid-row: 1/3;
+  }
+  .service-disclosure {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  .planned-research {
+    grid-template-columns: 80px 1fr;
+    row-gap: 8px;
+  }
+  .planned-research p {
+    grid-column: 2;
+  }
+}
+@media (max-width: 700px) {
+  .service-list .service-summary,
+  .service-list .service-detail p {
+    font-size: 15px;
+  }
+  .simulation [aria-live] {
+    margin-top: 24px;
+    padding-left: 18px;
+  }
+}
+.city-link {
+  stroke-dasharray: 1;
+  animation: route-draw 0.65s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+@keyframes route-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.city.in-frame .selected .city-marker {
+  animation: marker-drift 3s ease-in-out infinite alternate;
+}
+@keyframes marker-drift {
+  to {
+    translate: 0 -5px;
+  }
+}
+
+/* The process line fills as each stage reaches the reading position. */
+@supports (animation-timeline: view()) {
+  .timeline {
+    view-timeline: --process;
+  }
+  .timeline li:nth-child(1) {
+    --start: 0%;
+  }
+  .timeline li:nth-child(2) {
+    --start: 13%;
+  }
+  .timeline li:nth-child(3) {
+    --start: 26%;
+  }
+  .timeline li:nth-child(4) {
+    --start: 39%;
+  }
+  .timeline li:nth-child(5) {
+    --start: 52%;
+  }
+  .stage-diagram.in-frame + .step-index::after {
+    background: linear-gradient(90deg, var(--accent), #e2daff 50%, #494554 50%)
+      100% 0 / 200% 100%;
+    animation: progress-line linear both;
+    animation-timeline: --process;
+    animation-range: entry-crossing calc(17% + var(--start)) entry-crossing
+      calc(30% + var(--start));
+  }
+  @keyframes progress-line {
+    to {
+      background-position: 0 0;
+    }
+  }
+  @media (max-width: 960px) {
+    .timeline {
+      position: relative;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 -1px;
+      width: 1px;
+      background: var(--accent);
+      transform-origin: top;
+      animation: progress-mobile linear both;
+      animation-timeline: --process;
+      animation-range: cover 15% cover 70%;
+    }
+    @keyframes progress-mobile {
+      from {
+        transform: scaleY(0);
+      }
+    }
+  }
+  #about .heading h2 {
+    view-timeline: --about-title;
+    text-wrap: balance;
+  }
+  #about .heading h2 span {
+    animation: type-resolve linear both;
+    animation-timeline: --about-title;
+    animation-range: cover calc(1% + var(--word) * 7%) cover
+      calc(22% + var(--word) * 7%);
+  }
+  @keyframes type-resolve {
+    from {
+      color: #888797;
+      font-weight: 380;
+    }
+    to {
+      color: #f5f5f5;
+      font-weight: 600;
+    }
+  }
+  .about-profile {
+    view-timeline: --profile;
+  }
+  .emblem-field svg {
+    animation: contour-shift linear both;
+    animation-timeline: --profile;
+    animation-range: cover 0% cover 95%;
+  }
+  @keyframes contour-shift {
+    from {
+      scale: 1.2;
+      translate: 0 -3%;
+    }
+    to {
+      scale: 1.04;
+      translate: 0 1%;
+    }
+  }
+}
+@keyframes contour-drift {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 12deg;
+  }
+}
+.values li::before {
+  transition: transform 0.35s;
+}
+.values li:hover::before {
+  transform: skewX(-30deg) translateX(5px);
+}
+
+/* Consultation and signature. */
+.contact-intro {
+  min-width: 0;
+}
+.contact-field {
+  position: relative;
+  pointer-events: none;
+  color: #ac9ad9;
+  margin: 32px -7% 0;
+  mask-image: radial-gradient(ellipse closest-side, #000 30%, transparent);
+  aspect-ratio: 1.6;
+}
+.contact-field svg {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.78;
+}
+.contact-field .waves {
+  opacity: 0.36;
+  animation: wave-in 0.9s ease-out;
+}
+@keyframes wave-in {
+  from {
+    opacity: 0;
+  }
+}
+#contact form {
+  align-self: start;
+  accent-color: var(--accent);
+}
+#contact label:focus-within {
+  color: #decffc;
+}
+#contact :is(input:not([type="checkbox"]), textarea, select) {
+  border-bottom: 1px solid #626278;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+  caret-color: var(--accent);
+}
+#contact :is(input:not([type="checkbox"]), textarea, select):focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: #16141c;
+  box-shadow: inset 3px 0 var(--accent);
+}
+#contact :is(input, textarea, select):is(:user-invalid, [aria-invalid="true"]) {
+  border-color: #ff9aaf;
+}
+#contact [role="status"]:not(:empty) {
+  padding: 12px 16px;
+  background: #141319;
+  border-left: 2px solid #ffa8bd;
+}
+#contact [role="status"][data-sent="true"] {
+  border-color: var(--accent);
+}
+#contact button:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+@media (max-width: 960px) {
+  .contact-field {
+    margin: 10px 0 -12px;
+    aspect-ratio: 4;
+    overflow: hidden;
+  }
+}
+footer.grid-bg {
+  border: 0;
+  background-color: #050505;
+}
+.footer-mark {
+  width: 100%;
+  aspect-ratio: 1372/142;
+  mask: url("/tornexus-wordmark-angular-white.svg") center / contain no-repeat;
+  background: linear-gradient(
+      108deg,
+      #66666f 35%,
+      #d6d2e3 48%,
+      #afa0d2 49%,
+      #66666f 61%
+    )
+    100% 0 / 250% 100%;
+  margin-bottom: clamp(32px, 5vw, 82px);
+}
+.footer-mark.in-frame {
+  animation: sign-off 2.6s ease-in-out forwards;
+}
+@keyframes sign-off {
+  to {
+    background-position: 0 0;
+  }
+}
+.foot a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+.foot a[aria-label="Back to top"] {
+  border: 1px solid var(--border);
+  width: 46px;
+  justify-content: center;
+  align-self: start;
+}
+.foot a[aria-label="Back to top"]:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.footer-signature {
+  position: relative;
+  isolation: isolate;
+}
+.terminal-backdrop {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle, #a855f744 1px, transparent 1.5px) 0 0 /
+    12px 12px;
+}
+.footer-terminal {
+  inset: -32% -2% -34%;
+  mask-image: radial-gradient(ellipse closest-side, #000 32%, transparent 100%);
+}
+.footer-terminal .faulty-terminal-container {
+  opacity: 0.66;
+}
+@media (max-width: 960px) {
+  .footer-terminal {
+    inset: -68% 0;
+    opacity: 0.72;
+  }
+}
+
+#services {
+  position: relative;
+  isolation: isolate;
+}
+.services-terminal {
+  inset: 0;
+  opacity: 0.4;
+  mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+#services .planned-research {
+  background-color: #0c0d10bd;
+}
+@media (max-width: 960px) {
+  .services-terminal {
+    opacity: 0.28;
+  }
+}

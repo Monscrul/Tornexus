@@ -14,6 +14,7 @@ export default function Inquiry() {
       if (service && form.current) {
         form.current.querySelector<HTMLSelectElement>("[name=service]")!.value =
           service;
+        mark((keys) => keys.filter((key) => key !== "service"));
         set("");
       }
     }
@@ -60,7 +61,12 @@ export default function Inquiry() {
       <label key={key}>
         {label}
         {options ? (
-          <select name={key} required defaultValue="">
+          <select
+            name={key}
+            aria-invalid={errors.includes(key)}
+            required
+            defaultValue=""
+          >
             <option disabled value="">
               Select…
             </option>
@@ -71,6 +77,7 @@ export default function Inquiry() {
         ) : (
           <input
             name={key}
+            aria-invalid={errors.includes(key)}
             required
             type={key === "email" ? "email" : "text"}
             minLength={2}
@@ -84,7 +91,18 @@ export default function Inquiry() {
     );
   }
   return (
-    <form method="post" action="/api/inquiry" ref={form} onSubmit={submit}>
+    <form
+      aria-busy={state === "Sending"}
+      onInput={(event) => {
+        const { name } = event.target as HTMLInputElement;
+        if (errors.includes(name)) mark(errors.filter((key) => key !== name));
+        if (state && state !== "Sending") set("");
+      }}
+      method="post"
+      action="/api/inquiry"
+      ref={form}
+      onSubmit={submit}
+    >
       <noscript>Enable JavaScript to submit this form.</noscript>
       {field("name", "Full name")}
       {field("company", "Company name")}
@@ -97,6 +115,7 @@ export default function Inquiry() {
         <textarea
           required
           name="concerns"
+          aria-invalid={errors.includes("concerns")}
           rows={4}
           minLength={10}
           maxLength={1500}
@@ -142,7 +161,11 @@ export default function Inquiry() {
           </>
         )}
       </button>
-      <div className="wide" role="status">
+      <div
+        className="wide"
+        role="status"
+        data-sent={state.startsWith("Inquiry sent")}
+      >
         {state}
       </div>
     </form>

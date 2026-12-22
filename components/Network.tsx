@@ -162,8 +162,8 @@ export default function Network() {
       <div>
         <div className="mono">Illustration only / No live monitoring</div>
         <p>Select a node to see an example of a potential risk.</p>
-        <div aria-live="polite">
-          <h3>{nodes[selected][0]}</h3>
+        <div aria-live="polite" aria-atomic="true">
+          <h3 key={selected}>{nodes[selected][0]}</h3>
           <p>{nodes[selected][4]}</p>
         </div>
       </div>

@@ -52,6 +52,10 @@ function Building({ width, floors }: { width: number; floors: number }) {
 
 export default function AudienceMap() {
   const [active, setActive] = useState(0);
+  const { x, y } = districts[active];
+  // Turn at the intersection of the two isometric grid lines.
+  const turnX = (x + 300) / 2 + 350 - y;
+  const turnY = 350 - (turnX - 300) / 2;
   return (
     <div className="split audience-layout">
       <div className="audience-intro">
@@ -75,6 +79,14 @@ export default function AudienceMap() {
             ))}
             <path d="M300 86 564 218 300 350 36 218Z M36 218v8l264 132 264 -132v-8M300 350v8" />
           </g>
+          <path
+            className="city-link"
+            key={active}
+            stroke="var(--accent)"
+            strokeWidth="2"
+            pathLength="1"
+            d={`M300 350L${turnX} ${turnY}L${x} ${y}`}
+          />
           <g className="city-backdrop">
             <g transform="translate(390 176)">
               <Building width={30} floors={5} />

@@ -61,8 +61,46 @@
   }
 }
 .service-target {
-  aspect-ratio: 1;
-  background: #141219;
+  aspect-ratio: 120 / 88;
+  color: #a4a3b7;
+  background: radial-gradient(#ffffff1a 0.7px, transparent 0.8px) center / 8px
+    8px;
+  transition: color 0.3s;
+}
+.service-target svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.signal-path,
+.radar-arm {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  transform-origin: center;
+}
+.signal-node {
+  stroke: #0c0c10;
+  fill: var(--accent);
+}
+.service-list details:is(:hover, :focus-within, [open]) .service-target {
+  color: #e3e3ea;
+}
+.service-list details:is(:hover, :focus-within, [open]) .service-target svg {
+  transform: scale(1.07);
+}
+.service-list details:is(:hover, :focus-within, [open]) .signal-path {
+  animation: trace-signal 0.95s ease-out;
+}
+.service-list details:is(:hover, :focus-within, [open]) .radar-arm {
+  animation: rotate 1.5s cubic-bezier(0.25, 0.7, 0.4, 1);
+}
+@keyframes trace-signal {
+  from {
+    stroke-dasharray: 0 340;
+  }
+  to {
+    stroke-dasharray: 340 0;
+  }
 }
 .service-target::before,
 .service-target::after {
@@ -115,7 +153,6 @@
 }
 @keyframes unfold {
   from {
-    opacity: 0.4;
     transform: translateY(-4px);
   }
 }
@@ -258,7 +295,9 @@
 }
 .emblem-field.in-frame svg > g {
   transform-origin: center;
-  animation: field-settle 2s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+  animation:
+    field-settle 2s cubic-bezier(0.2, 0.7, 0.25, 1) both,
+    contour-drift 14s 2s ease-in-out alternate infinite;
 }
 @keyframes field-settle {
   from {
@@ -458,6 +497,7 @@
   }
   .service-target {
     align-self: start;
+    grid-row: 1 / 4;
   }
   .values {
     grid-template-columns: 1fr 1fr;

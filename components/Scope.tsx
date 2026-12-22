@@ -119,6 +119,7 @@ export default function Scope() {
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      hero.classList.toggle("offscreen", !visible);
       restart();
     });
     observer.observe(hero);
@@ -132,6 +133,13 @@ export default function Scope() {
       y = (e.clientY / innerHeight - 0.5) * 13;
       hero.style.setProperty("--light", e.clientX + "px " + e.clientY + "px");
     }
+    function resetPointer() {
+      x = y = 0;
+      hero.style.removeProperty("--light");
+      hero.style.removeProperty("--dx");
+      hero.style.removeProperty("--dy");
+    }
+    hero.addEventListener("pointerleave", resetPointer);
     window.addEventListener("motionchange", restart);
     window.addEventListener("resize", restart);
     reduce.addEventListener("change", restart);
@@ -143,6 +151,7 @@ export default function Scope() {
       window.removeEventListener("resize", restart);
       reduce.removeEventListener("change", restart);
       hero.removeEventListener("pointermove", move);
+      hero.removeEventListener("pointerleave", resetPointer);
     };
   }, []);
   return (

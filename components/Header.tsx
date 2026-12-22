@@ -1,6 +1,7 @@
 "use client";
 import { ArrowUpRight, Menu, X, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import Magnet from "./react-bits/Magnet";
 import { nav } from "../lib/content";
 export function Brand() {
   return (
@@ -18,9 +19,11 @@ export function Brand() {
 export function Header() {
   const [open, toggle] = useState(false),
     [active, set] = useState("home");
+  const header = useRef<HTMLElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     function scroll() {
+      header.current?.toggleAttribute("data-scrolled", scrollY > 48);
       set(
         nav
           .filter(
@@ -38,6 +41,7 @@ export function Header() {
   }, []);
   return (
     <header
+      ref={header}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           toggle(false);
@@ -77,9 +81,17 @@ export function Header() {
             Request Consultation <ArrowUpRight />
           </a>
         </nav>
-        <a className="btn primary desktop" href="#contact">
-          Request Consultation <ArrowUpRight />
-        </a>
+        <Magnet
+          wrapperClassName="desktop"
+          padding={24}
+          magnetStrength={15}
+          maxOffset={5}
+          spring={{ stiffness: 240, damping: 26 }}
+        >
+          <a className="btn primary" href="#contact">
+            Request Consultation <ArrowUpRight />
+          </a>
+        </Magnet>
       </div>
     </header>
   );
@@ -89,6 +101,9 @@ export function InstrumentBar() {
   useEffect(() => {
     document.documentElement.classList.toggle("paused", paused);
     window.dispatchEvent(new Event("motionchange"));
+    return () => {
+      document.documentElement.classList.remove("paused");
+    };
   }, [paused]);
   return (
     <div className="instrument mono flex justify-between items-center">

@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { inView } from "motion";
 import { useEffect } from "react";
 export default function Reveal({
@@ -13,11 +13,18 @@ export default function Reveal({
   useEffect(() => {
     const el = ref.current!,
       text = el.querySelector("span")!;
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
     let timer: number;
+    function finish() {
+      clearInterval(timer);
+      text.textContent = label;
+    }
+    preference.addEventListener("change", finish);
+    window.addEventListener("motionchange", finish);
     const stop = inView(el, () => {
       el.parentElement?.classList.add("shown");
       if (
-        matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        preference.matches ||
         document.documentElement.classList.contains("paused")
       )
         return;
@@ -34,7 +41,9 @@ export default function Reveal({
     });
     return () => {
       stop();
-      clearInterval(timer);
+      finish();
+      preference.removeEventListener("change", finish);
+      window.removeEventListener("motionchange", finish);
     };
   }, [label]);
   return (
@@ -42,7 +51,14 @@ export default function Reveal({
       <div className="mono" aria-label={label}>
         <span aria-hidden>{label}</span>
       </div>
-      <h2>{children}</h2>
+      <h2>
+        {children.split(" ").map((word, i) => (
+          <span key={i} style={{ "--word": i } as CSSProperties}>
+            {i ? " " : ""}
+            {word}
+          </span>
+        ))}
+      </h2>
     </div>
   );
 }

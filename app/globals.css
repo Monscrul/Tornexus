@@ -453,10 +453,13 @@ h2,
   font-size: clamp(42px, 5.35vw, 98px);
   max-width: 17em;
 }
-.shown h2 {
-  animation:
-    enter 0.65s backwards,
-    rgb 0.4s;
+.shown .heading h2 span {
+  animation: word-light 0.52s calc(var(--word) * 85ms) backwards;
+}
+@keyframes word-light {
+  from {
+    color: #92919e;
+  }
 }
 h3 {
   font-size: clamp(24px, 2.05vw, 38px);
@@ -493,7 +496,8 @@ summary::-webkit-details-marker {
 #services {
   --service-inset: clamp(16px, 2.2vw, 36px);
   --service-gap: clamp(12px, 1.7vw, 28px);
-  --service-columns: 44px minmax(0, 1.2fr) minmax(0, 1.55fr) 124px;
+  --service-columns: clamp(92px, 9vw, 146px) minmax(0, 1.2fr) minmax(0, 1.55fr)
+    124px;
 }
 .service-list {
   border-block: 1px solid var(--border);
@@ -514,7 +518,7 @@ summary::-webkit-details-marker {
 }
 .service-list summary:hover,
 .service-list details[open] {
-  background: #111419;
+  background: #a897dd0b;
 }
 .service-list summary:hover {
   color: inherit;
@@ -1093,16 +1097,14 @@ footer {
     text-wrap: initial;
   }
   #services {
-    --service-columns: 32px minmax(0, 1fr);
+    --service-columns: clamp(58px, 17vw, 90px) minmax(0, 1fr);
+    --service-inset: 4px;
   }
   .service-list summary {
     row-gap: 6px;
     padding-block: 15px;
   }
-  .service-list .service-icon {
-    width: 20px;
-    height: 20px;
-  }
+
   .service-summary,
   .service-disclosure,
   .service-detail p,
@@ -1195,7 +1197,7 @@ footer {
     header .brand img + img {
       width: 105px;
     }
-    header .desktop {
+    header .desktop .btn {
       font-size: 11px;
       gap: 5px;
       padding: 0 8px;

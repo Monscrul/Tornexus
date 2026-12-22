@@ -2,12 +2,7 @@ import {
   ArrowUpRight,
   ArrowDown,
   ArrowUp,
-  ScanLine,
-  ShieldCheck,
-  MessagesSquare,
-  Route,
   FlaskConical,
-  Users,
   ChevronDown,
 } from "lucide-react";
 import {
@@ -23,13 +18,18 @@ import {
 import { Brand, Header, InstrumentBar } from "../components/Header";
 import Scope from "../components/Scope";
 import Network from "../components/Network";
+import AwarenessGrid from "../components/AwarenessGrid";
 import Inquiry from "../components/Inquiry";
 import Reveal from "../components/Reveal";
 import { EmblemField, StageDiagram } from "../components/SectionArt";
 import AudienceMap from "../components/AudienceMap";
 import SectionMotion from "../components/SectionMotion";
+import ServiceDiagram from "../components/ServiceDiagram";
+import TerminalBackdrop from "../components/TerminalBackdrop";
+import ContactField from "../components/ContactField";
+import SpotlightCard from "../components/react-bits/SpotlightCard";
 import "./sections.css";
-const serviceIcons = [MessagesSquare, ScanLine, ShieldCheck, Users, Route];
+import "./experience.css";
 export default function Page() {
   return (
     <>
@@ -66,84 +66,98 @@ export default function Page() {
             <InstrumentBar />
           </div>
         </section>
-        <section
-          className="block-section wrap"
-          id="services"
-          aria-labelledby="services-title"
-        >
-          <div className="services-heading">
-            <h2 id="services-title">Cybersecurity services</h2>
-            <div
-              className="service-pulse"
-              data-section-art=""
-              aria-hidden="true"
+        <section id="services" aria-labelledby="services-title">
+          <TerminalBackdrop variant="services" />
+          <div className="wrap block-section">
+            <div className="services-heading">
+              <h2 id="services-title">Cybersecurity services</h2>
+              <div
+                className="service-pulse"
+                data-section-art=""
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 260 64"
+                  preserveAspectRatio="none"
+                  fill="none"
+                >
+                  <path
+                    id="signal"
+                    d="M0 32H43L49 29 54 35 61 19 69 44 75 32H107L116 26 121 36 130 4 139 58 146 22 154 32H180L187 25 194 40 201 32H260"
+                  />
+                  <use href="#signal" />
+                </svg>
+              </div>
+              <a
+                className="btn"
+                href="#contact"
+                data-service={undecidedInterest}
+              >
+                Help me choose a service <ArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
+            <SpotlightCard
+              className="service-list"
+              spotlightColor="#baa1f8"
+              spotlightSize={340}
+              intensity={0.14}
+              softness={0.84}
+              proximity={0}
+              smoothing={0.22}
+              borderGlow={0.6}
+              grain={0.17}
             >
-              <svg viewBox="0 0 260 64" preserveAspectRatio="none" fill="none">
-                <path
-                  id="signal"
-                  d="M0 32H43L49 29 54 35 61 19 69 44 75 32H107L116 26 121 36 130 4 139 58 146 22 154 32H180L187 25 194 40 201 32H260"
-                />
-                <use href="#signal" />
-              </svg>
-            </div>
-            <a className="btn" href="#contact" data-service={undecidedInterest}>
-              Help me choose a service <ArrowUpRight aria-hidden="true" />
-            </a>
+              {services.map(([name, summary, detail], index) => {
+                const titleId = `service-title-${index}`;
+                const actionId = `service-action-${index}`;
+                return (
+                  <details key={name}>
+                    <summary aria-labelledby={`${titleId} ${actionId}`}>
+                      <ServiceDiagram index={index} />
+                      <span className="service-title" id={titleId}>
+                        {name}
+                      </span>
+                      <span className="service-summary">{summary}</span>
+                      <span className="service-disclosure" id={actionId}>
+                        Service details{" "}
+                        <ChevronDown size={16} aria-hidden="true" />
+                      </span>
+                    </summary>
+                    <div className="service-detail">
+                      <p>{detail}</p>
+                      <a
+                        className="inline-link"
+                        href="#contact"
+                        data-service={name}
+                        aria-label={`Discuss ${name}`}
+                      >
+                        Discuss this service <ArrowUpRight aria-hidden="true" />
+                      </a>
+                    </div>
+                  </details>
+                );
+              })}
+            </SpotlightCard>
+            <aside
+              className="planned-research"
+              aria-labelledby="research-title"
+            >
+              <FlaskConical
+                className="service-icon"
+                size={24}
+                strokeWidth={1.4}
+                aria-hidden="true"
+              />
+              <div>
+                <span className="mono">Planned research</span>
+                <h3 id="research-title">{plannedResearch.name}</h3>
+              </div>
+              <p>{plannedResearch.description}</p>
+            </aside>
           </div>
-          <div className="service-list">
-            {services.map(([name, summary, detail], index) => {
-              const Icon = serviceIcons[index];
-              const titleId = `service-title-${index}`;
-              const actionId = `service-action-${index}`;
-              return (
-                <details key={name}>
-                  <summary aria-labelledby={`${titleId} ${actionId}`}>
-                    <span className="service-target" aria-hidden="true">
-                      <Icon
-                        className="service-icon"
-                        size={24}
-                        strokeWidth={1.4}
-                      />
-                    </span>
-                    <span className="service-title" id={titleId}>
-                      {name}
-                    </span>
-                    <span className="service-summary">{summary}</span>
-                    <span className="service-disclosure" id={actionId}>
-                      Service details{" "}
-                      <ChevronDown size={16} aria-hidden="true" />
-                    </span>
-                  </summary>
-                  <div className="service-detail">
-                    <p>{detail}</p>
-                    <a
-                      className="inline-link"
-                      href="#contact"
-                      data-service={name}
-                      aria-label={`Discuss ${name}`}
-                    >
-                      Discuss this service <ArrowUpRight aria-hidden="true" />
-                    </a>
-                  </div>
-                </details>
-              );
-            })}
-          </div>
-          <aside className="planned-research" aria-labelledby="research-title">
-            <FlaskConical
-              className="service-icon"
-              size={24}
-              strokeWidth={1.4}
-              aria-hidden="true"
-            />
-            <div>
-              <span className="mono">Planned research</span>
-              <h3 id="research-title">{plannedResearch.name}</h3>
-            </div>
-            <p>{plannedResearch.description}</p>
-          </aside>
         </section>
-        <section className="grid-bg panel">
+        <section className="panel" id="awareness">
+          <AwarenessGrid />
           <div className="wrap block-section">
             <Reveal label="02 / Threat awareness protocol">
               Explore a simulated network.
@@ -226,7 +240,7 @@ export default function Page() {
         </section>
         <section id="contact" className="panel grid-bg">
           <div className="wrap split block-section">
-            <div>
+            <div className="contact-intro">
               <Reveal label="06 / Consultation">
                 YOUR SECURITY STARTS HERE.
               </Reveal>
@@ -235,6 +249,7 @@ export default function Page() {
                 conversation with Tornexus about your organization's
                 cybersecurity needs.
               </p>
+              <ContactField />
             </div>
             <Inquiry />
           </div>
@@ -276,6 +291,14 @@ export default function Page() {
             <a href="#home" aria-label="Back to top">
               <ArrowUp />
             </a>
+          </div>
+          <div className="footer-signature">
+            <TerminalBackdrop variant="footer" />
+            <div
+              aria-hidden="true"
+              className="footer-mark"
+              data-section-art=""
+            />
           </div>
           <div className="end mono flex justify-between">
             <span>© {new Date().getFullYear()} Tornexus</span>
